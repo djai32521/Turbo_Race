@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>터보 레이스 — Google AI Studio(Gemini)로 만든 3D 레이싱 게임 · AI 라이벌</title>
+<meta name="description" content="Three.js 3D 트랙 레이싱 게임. Gemini가 테마에 맞는 AI 라이벌 3명(이름·성격·실력·무전 대사)을 만들고, 레이스가 끝나면 중계 해설과 공략 팁을 줍니다. 무료, 설치 없음, 한국어/영어.">
+<meta name="keywords" content="터보 레이스, 3D 레이싱 게임, Three.js 게임, 웹 게임, AI 라이벌, Google AI Studio, Gemini API, gemini-4-neon, AI 게임, Turbo Race">
+<link rel="canonical" href="https://djai32521.github.io/Turbo_Race/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="터보 레이스 — AI 라이벌과 달리는 3D 레이싱">
+<meta property="og:description" content="Three.js 3D 레이싱 + Gemini가 만드는 라이벌 로비 · 무전 대사 · 레이스 해설. 무료, 설치 없음.">
+<meta property="og:url" content="https://djai32521.github.io/Turbo_Race/">
+<meta property="og:image" content="https://djai32521.github.io/Turbo_Race/og.png">
+<meta name="theme-color" content="#e11d48">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏁</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"터보 레이스 (Turbo Race)","url":"https://djai32521.github.io/Turbo_Race/","applicationCategory":"GameApplication","genre":"Racing","gamePlatform":"Web browser","operatingSystem":"Web","inLanguage":["ko","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"Three.js로 만든 3D 트랙 레이싱. Google AI Studio의 Gemini API로 AI 라이벌 생성과 레이스 해설을 제공합니다."}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">🏁</span><div><b data-i18n="appName">터보 레이스</b><small data-i18n="tagline"></small></div></div>
+  <div class="tools">
+    <button id="muteBtn" class="ghost icon" aria-label="sound">🔊</button>
+    <button id="langBtn" class="ghost" aria-label="language">EN</button>
+    <button id="keyBtn" class="ghost" data-i18n="apiKey">API 키</button>
+  </div>
+</header>
+<div id="demoBar" class="demobar" hidden data-i18n="demoMode"></div>
+
+<main class="layout">
+  <section class="stage">
+    <div id="game" class="game">
+      <div class="hud" id="hud">
+        <div class="hbox pos"><span data-i18n="position">순위</span><b id="hPos">4/4</b></div>
+        <div class="hbox"><span data-i18n="lap">랩</span><b id="hLap">1/3</b></div>
+        <div class="hbox"><span data-i18n="time">시간</span><b id="hTime">0:00.00</b></div>
+        <div class="hbox"><span data-i18n="bestLap">베스트 랩</span><b id="hBest">—</b></div>
+      </div>
+      <canvas id="mini" class="mini" width="220" height="160"></canvas>
+      <ol id="board" class="board"></ol>
+      <div class="speedo"><b id="hSpeed">0</b><span>km/h</span><div class="tg"><i id="hTurbo"></i></div><small data-i18n="turbo">TURBO</small></div>
+      <div id="radio" class="radio"></div>
+      <div id="banner" class="banner"></div>
+
+      <div id="lobby" class="overlay lobby">
+        <div class="lob-head"><span class="pill" data-i18n="lobby">로비</span><h2 id="lobTrack"></h2><p id="lobAnn" class="ann"></p></div>
+        <div id="drivers" class="drivers"></div>
+        <div class="lob-foot">
+          <div class="colors"><span data-i18n="yourColor">내 차 색</span><div id="colorPick"></div></div>
+          <button id="startBtn" class="primary big" data-i18n="start">레이스 시작</button>
+        </div>
+      </div>
+
+      <div id="results" class="overlay results" hidden>
+        <span class="pill" data-i18n="results">레이스 결과</span>
+        <h2 id="resHead"></h2>
+        <table id="resTable"></table>
+        <div class="row center"><button id="againBtn" class="primary" data-i18n="again">다시 레이스</button><button id="lobbyBtn" class="ghost light" data-i18n="toLobby">로비로</button></div>
+      </div>
+
+      <div class="touch" id="touch">
+        <button data-k="left" aria-label="left">◀</button><button data-k="right" aria-label="right">▶</button>
+        <span></span>
+        <button data-k="boost" aria-label="turbo" class="boost">⚡</button><button data-k="down" aria-label="brake">■</button><button data-k="up" aria-label="throttle" class="gas">▲</button>
+      </div>
+    </div>
+    <div class="bar">
+      <div class="row">
+        <button id="autoBtn" class="ghost" data-i18n="autopilot">자동 주행</button>
+        <button id="restartBtn" class="ghost" data-i18n="restart">재시작</button>
+      </div>
+      <small class="muted" data-i18n="controls"></small>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="card">
+      <h3 data-i18n="tracks">트랙 선택</h3>
+      <ul id="trackList" class="tracks"></ul>
+    </section>
+    <section class="card">
+      <h3 data-i18n="rivalGen">AI 라이벌 로비</h3>
+      <p class="muted small" data-i18n="rivalHelp"></p>
+      <textarea id="themeIn" rows="2"></textarea>
+      <div class="row end"><button id="resetRivals" class="ghost sm" data-i18n="defaultRivals">기본 라이벌</button><button id="genBtn" class="primary sm" data-i18n="generate">라이벌 만들기</button></div>
+      <div id="genOut" class="muted small"></div>
+    </section>
+    <section class="card">
+      <div class="head"><h3 data-i18n="commentary">AI 레이스 해설</h3><button id="commentBtn" class="ghost sm" data-i18n="recomment" hidden></button></div>
+      <div id="stats" class="stats"></div>
+      <div id="comment" class="comment muted" data-i18n="commentaryEmpty"></div>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <span data-i18n="foot"></span>
+  <a href="https://github.com/djai32521/Turbo_Race" target="_blank" rel="noopener">GitHub</a>
+</footer>
+
+<dialog id="keyDlg">
+  <form method="dialog">
+    <h3 data-i18n="keyTitle">Gemini API 키 설정</h3>
+    <p class="muted" data-i18n="keyHelp"></p>
+    <label>API Key<input id="keyIn" type="password" placeholder="AIza..." autocomplete="off"></label>
+    <label><span data-i18n="model">모델</span>
+      <select id="modelSel">
+        <option value="gemini-4-neon">gemini-4-neon — 기본 · 빠름</option>
+        <option value="gemini-4-carbon">gemini-4-carbon — 최고 성능</option>
+        <option value="gemini-helium">gemini-helium — 가벼움</option>
+        <option value="custom">직접 입력…</option>
+      </select>
+      <input id="modelIn" placeholder="gemini-..." hidden>
+    </label>
+    <div class="row end"><button value="cancel" class="ghost" data-i18n="cancel">취소</button><button id="keySave" value="ok" class="primary" data-i18n="save">저장</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast"></div>
+<script src="i18n.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

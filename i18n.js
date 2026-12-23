@@ -1,0 +1,47 @@
+// 한국어(기본) / English
+window.I18N = {
+  ko: {
+    appName: "터보 레이스", tagline: "Google AI Studio · Gemini가 라이벌을 만드는 3D 레이싱", apiKey: "API 키",
+    position: "순위", lap: "랩", time: "시간", bestLap: "베스트 랩", turbo: "TURBO",
+    lobby: "로비", yourColor: "내 차 색", start: "레이스 시작", restart: "재시작", autopilot: "자동 주행", stopAuto: "직접 운전",
+    results: "레이스 결과", again: "다시 레이스", toLobby: "로비로",
+    controls: "←→/A·D 조향 · ↑/W 가속 · ↓/S 브레이크 · Shift/Space 터보 · R 재시작",
+    tracks: "트랙 선택", rivalGen: "AI 라이벌 로비",
+    rivalHelp: "테마를 적으면 Gemini가 라이벌 3명의 이름·팀·주행 성향·실력과 레이스 중 무전 대사를 JSON으로 만듭니다. 성향과 실력은 실제 AI 주행에 반영돼요.",
+    themePh: "예: 비 오는 밤 도쿄 고속도로를 달리던 전설의 택시 기사들",
+    generate: "라이벌 만들기", generating: "Gemini가 라이벌을 섭외하는 중…", defaultRivals: "기본 라이벌",
+    commentary: "AI 레이스 해설", commentaryEmpty: "3랩을 완주하면 Gemini 중계진이 레이스를 해설하고 공략 팁을 줍니다.", commentating: "중계진이 리플레이를 보는 중…", recomment: "해설 다시 받기",
+    you: "나", go: "GO!", finish: "체커기!", finalLap: "마지막 랩!", lapWord: "랩",
+    styles: { smooth: "정교함", aggressive: "공격적", tactical: "전략가" }, skill: "실력",
+    est: "예상", totalTime: "총 시간", hits: "접촉", topSpeed: "최고 속도", passes: "추월",
+    foot: "API 키와 기록은 이 브라우저(localStorage)에만 저장되며 Google Gemini API 외 어디에도 전송되지 않습니다.",
+    keyTitle: "Gemini API 키 설정", keyHelp: "Google AI Studio(aistudio.google.com) → Get API key에서 무료로 발급받을 수 있습니다. 키가 없어도 레이스는 바로 할 수 있어요.",
+    model: "모델", cancel: "취소", save: "저장", saved: "저장되었습니다",
+    needKey: "먼저 Gemini API 키를 설정하세요 (?demo 로 키 없이 체험 가능)", fail: "실패",
+    demoTag: "데모", aiTag: "AI", demoGen: "데모: 미리 생성된 AI 라이벌을 불러왔습니다", genDone: "새 라이벌이 로비에 입장했습니다!",
+    demoMode: "데모 모드 — API 키 없이 미리 생성된 AI 결과로 체험 중", best: "최고", noBest: "기록 없음", radio: "무전",
+    lang: "Korean"
+  },
+  en: {
+    appName: "Turbo Race", tagline: "A 3D racer where Google AI Studio · Gemini builds your rivals", apiKey: "API Key",
+    position: "Pos", lap: "Lap", time: "Time", bestLap: "Best lap", turbo: "TURBO",
+    lobby: "Lobby", yourColor: "Your color", start: "Start race", restart: "Restart", autopilot: "Autopilot", stopAuto: "Drive myself",
+    results: "Race results", again: "Race again", toLobby: "Back to lobby",
+    controls: "←→/A·D steer · ↑/W throttle · ↓/S brake · Shift/Space turbo · R restart",
+    tracks: "Tracks", rivalGen: "AI Rival Lobby",
+    rivalHelp: "Type a theme and Gemini creates three rivals — name, team, driving style, skill and in-race radio lines — as JSON. Style and skill really change how the AI drives.",
+    themePh: "e.g. legendary taxi drivers from a rainy Tokyo expressway at night",
+    generate: "Create rivals", generating: "Gemini is recruiting rivals…", defaultRivals: "Default rivals",
+    commentary: "AI Race Commentary", commentaryEmpty: "Finish 3 laps and the Gemini commentary team breaks down your race with tips.", commentating: "The booth is watching the replay…", recomment: "Get new commentary",
+    you: "You", go: "GO!", finish: "Checkered flag!", finalLap: "Final lap!", lapWord: "Lap",
+    styles: { smooth: "Smooth", aggressive: "Aggressive", tactical: "Tactical" }, skill: "Skill",
+    est: "est.", totalTime: "Total", hits: "Contacts", topSpeed: "Top speed", passes: "Passes",
+    foot: "Your API key and records are stored only in this browser (localStorage) and sent nowhere except the Google Gemini API.",
+    keyTitle: "Gemini API key", keyHelp: "Get a free key at Google AI Studio (aistudio.google.com) → Get API key. You can race without a key.",
+    model: "Model", cancel: "Cancel", save: "Save", saved: "Saved",
+    needKey: "Set your Gemini API key first (or try ?demo without a key)", fail: "Failed",
+    demoTag: "demo", aiTag: "AI", demoGen: "Demo: loaded pre-generated AI rivals", genDone: "New rivals entered the lobby!",
+    demoMode: "Demo mode — using pre-generated AI results, no API key needed", best: "Best", noBest: "No time yet", radio: "Radio",
+    lang: "English"
+  }
+};
