@@ -90,3 +90,12 @@ dialog label{display:block;margin:12px 0;font-weight:600;font-size:14px}dialog i
   .touch button{height:62px;border-radius:16px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:22px;backdrop-filter:blur(4px);touch-action:none;user-select:none;-webkit-user-select:none;padding:0}
   .touch .gas{background:rgba(225,29,72,.75)}.touch .boost{background:rgba(14,165,233,.6)}
   .brand small{display:none}footer{flex-direction:column}.top{padding:10px 12px}}
+/* 휴대폰 가로: 게임과 터치 버튼이 한 화면에 들어오게 */
+@media (orientation:landscape) and (max-height:500px) and (max-width:980px){
+  .top{position:static;padding:3px 10px}.brand small,.demobar{display:none}.tools button{padding:5px 10px}
+  .layout{padding:4px 8px}.stage{position:relative}.game{height:calc(100svh - 54px);min-height:0}
+  .mini{width:92px;top:84px}.speedo{top:8px;bottom:auto;right:12px;z-index:3}.speedo b{font-size:28px}
+  .overlay{padding:8px 12px;gap:6px}
+  .bar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);margin:0;z-index:3}.bar small{display:none}.bar .row{flex-wrap:nowrap}.bar button{white-space:nowrap;opacity:.8}
+  .game[data-state="lobby"]~.bar,.game[data-state="results"]~.bar{display:none}
+}
